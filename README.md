@@ -3,7 +3,7 @@
 **Built for the Fireworks Ultra-fast Buildathon — Startup Track, Open + closed weights**
 
 [![CI](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml/badge.svg)](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml)
-**Live demo:** `https://cutoverproof.fly.dev` — placeholder URL; replace after the first Fly deploy
+**Live demo:** [https://cutoverproof.fly.dev](https://cutoverproof.fly.dev)
 
 **Move production LLM traffic from Claude to Fireworks open-weight models without guessing which edge cases will break.** CutoverProof replays real traces across open and closed models, proves parity with deterministic code, escalates only failing clusters to Claude, and exports a production routing policy, middleware, LiteLLM config, regression suite and SHA-256 certificate.
 
