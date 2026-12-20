@@ -7,6 +7,8 @@
 
 **Move production LLM traffic from Claude to Fireworks open-weight models without guessing which edge cases will break.** CutoverProof replays real traces across open and closed models, proves parity with deterministic code, escalates only failing clusters to Claude, and exports a production routing policy, middleware, LiteLLM config, regression suite and SHA-256 certificate.
 
+![CutoverProof live workbench showing the Nexus HUD and Matrix Wall with measured open/Claude routing and amber escalation repairs](docs/workbench.png)
+
 ## 60-second judge quickstart
 
 1. Open the workbench. With no API key it runs in clearly stamped amber **DRY-RUN MODE**; with `FIREWORKS_API_KEY` it runs live.
