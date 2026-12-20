@@ -1,0 +1,1456 @@
+[
+  {
+    "id": "extract-invoice-1",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4201 for ORD-7201, currency USD. 3 x Filter cartridges @ 18.75; 1 x Install kit @ 24."
+      }
+    ],
+    "groundingContext": "INV-2026-4201 for ORD-7201, currency USD. 3 x Filter cartridges @ 18.75; 1 x Install kit @ 24.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4201\",\"orderId\":\"ORD-7201\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Filter cartridges\",\"quantity\":3,\"unitPrice\":18.75,\"amount\":56.25},{\"description\":\"Install kit\",\"quantity\":1,\"unitPrice\":24,\"amount\":24}],\"total\":80.25,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 80.25
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-2",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4202 for ORD-7202, currency USD. 4 x Desk stands @ 22.5; 1 x Adapter @ 12.3."
+      }
+    ],
+    "groundingContext": "INV-2026-4202 for ORD-7202, currency USD. 4 x Desk stands @ 22.5; 1 x Adapter @ 12.3.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4202\",\"orderId\":\"ORD-7202\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Desk stands\",\"quantity\":4,\"unitPrice\":22.5,\"amount\":90},{\"description\":\"Adapter\",\"quantity\":1,\"unitPrice\":12.3,\"amount\":12.3}],\"total\":102.3,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 102.3
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-3",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4203 for ORD-7203, currency USD. 5 x Blank labels @ 3.75; 1 x Tape spool @ 9.25."
+      }
+    ],
+    "groundingContext": "INV-2026-4203 for ORD-7203, currency USD. 5 x Blank labels @ 3.75; 1 x Tape spool @ 9.25.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4203\",\"orderId\":\"ORD-7203\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Blank labels\",\"quantity\":5,\"unitPrice\":3.75,\"amount\":18.75},{\"description\":\"Tape spool\",\"quantity\":1,\"unitPrice\":9.25,\"amount\":9.25}],\"total\":28,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 28
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-4",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4204 for ORD-7204, currency EUR. 2 x Spare wheels @ 28.3; 1 x Mount @ 5.4."
+      }
+    ],
+    "groundingContext": "INV-2026-4204 for ORD-7204, currency EUR. 2 x Spare wheels @ 28.3; 1 x Mount @ 5.4.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4204\",\"orderId\":\"ORD-7204\",\"currency\":\"EUR\",\"lineItems\":[{\"description\":\"Spare wheels\",\"quantity\":2,\"unitPrice\":28.3,\"amount\":56.6},{\"description\":\"Mount\",\"quantity\":1,\"unitPrice\":5.4,\"amount\":5.4}],\"total\":62,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 62
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-5",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4205 for ORD-7205, currency USD. 9 x Cable clips @ 1.25; 1 x Patch cord @ 7."
+      }
+    ],
+    "groundingContext": "INV-2026-4205 for ORD-7205, currency USD. 9 x Cable clips @ 1.25; 1 x Patch cord @ 7.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4205\",\"orderId\":\"ORD-7205\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Cable clips\",\"quantity\":9,\"unitPrice\":1.25,\"amount\":11.25},{\"description\":\"Patch cord\",\"quantity\":1,\"unitPrice\":7,\"amount\":7}],\"total\":18.25,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 18.25
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-6",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4206 for ORD-7206, currency USD. 6 x Phone cases @ 11; 1 x Shipping @ 6.25."
+      }
+    ],
+    "groundingContext": "INV-2026-4206 for ORD-7206, currency USD. 6 x Phone cases @ 11; 1 x Shipping @ 6.25.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4206\",\"orderId\":\"ORD-7206\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Phone cases\",\"quantity\":6,\"unitPrice\":11,\"amount\":66},{\"description\":\"Shipping\",\"quantity\":1,\"unitPrice\":6.25,\"amount\":6.25}],\"total\":72.25,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 72.25
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-7",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4207 for ORD-7207, currency USD. 2 x Monitor arms @ 39.75; 1 x Clamp @ 4.5."
+      }
+    ],
+    "groundingContext": "INV-2026-4207 for ORD-7207, currency USD. 2 x Monitor arms @ 39.75; 1 x Clamp @ 4.5.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4207\",\"orderId\":\"ORD-7207\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Monitor arms\",\"quantity\":2,\"unitPrice\":39.75,\"amount\":79.5},{\"description\":\"Clamp\",\"quantity\":1,\"unitPrice\":4.5,\"amount\":4.5}],\"total\":84,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 84
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-invoice-8",
+    "taskType": "invoice-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract only the requested JSON. Use the record currency; compute amounts without adding unlisted tax or extras."
+      },
+      {
+        "role": "user",
+        "content": "Extract IDs, currency, items and amounts, total, and item count.\n\nTrusted record:\nINV-2026-4208 for ORD-7208, currency USD. 3 x Toner packs @ 32.5; 1 x Waste tray @ 15."
+      }
+    ],
+    "groundingContext": "INV-2026-4208 for ORD-7208, currency USD. 3 x Toner packs @ 32.5; 1 x Waste tray @ 15.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"invoiceId\":\"INV-2026-4208\",\"orderId\":\"ORD-7208\",\"currency\":\"USD\",\"lineItems\":[{\"description\":\"Toner packs\",\"quantity\":3,\"unitPrice\":32.5,\"amount\":97.5},{\"description\":\"Waste tray\",\"quantity\":1,\"unitPrice\":15,\"amount\":15}],\"total\":112.5,\"count\":2}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "invoiceId": {
+          "type": "string",
+          "pattern": "^INV-2026-[0-9]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "pattern": "^ORD-[0-9]+$"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "EUR"
+          ]
+        },
+        "lineItems": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "quantity": {
+                "type": "integer"
+              },
+              "unitPrice": {
+                "type": "number"
+              },
+              "amount": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "description",
+              "quantity",
+              "unitPrice",
+              "amount"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "total": {
+          "type": "number"
+        },
+        "count": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "invoiceId",
+        "orderId",
+        "currency",
+        "lineItems",
+        "total",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/total",
+          "equals": 112.5
+        },
+        {
+          "path": "/count",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "extract-ticket-1",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Payment retry stuck ticket.\n\nTrusted record:\nTKT-7310; category Billing; priority urgent; ORD-7310. Description: Billing dashboard displays retrying on a paid invoice."
+      }
+    ],
+    "groundingContext": "TKT-7310; category Billing; priority urgent; ORD-7310. Description: Billing dashboard displays retrying on a paid invoice.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7310\",\"category\":\"Billing\",\"priority\":\"urgent\",\"orderId\":\"ORD-7310\",\"excerpt\":\"Billing dashboard displays retrying on a paid invoice.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-ticket-2",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Parcel reroute ticket.\n\nTrusted record:\nTKT-7311; category Shipping; priority normal; ORD-7311. Description: Customer asks if parcel can go to their office."
+      }
+    ],
+    "groundingContext": "TKT-7311; category Shipping; priority normal; ORD-7311. Description: Customer asks if parcel can go to their office.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7311\",\"category\":\"Shipping\",\"priority\":\"normal\",\"orderId\":\"ORD-7311\",\"excerpt\":\"Customer asks if parcel can go to their office.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-ticket-3",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Admin lockout ticket.\n\nTrusted record:\nTKT-7312; category Access; priority urgent; no linked order on file. Description: The only workspace owner has lost access."
+      }
+    ],
+    "groundingContext": "TKT-7312; category Access; priority urgent; no linked order on file. Description: The only workspace owner has lost access.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7312\",\"category\":\"Access\",\"priority\":\"urgent\",\"orderId\":null,\"excerpt\":\"The only workspace owner has lost access.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-ticket-4",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Receipt address ticket.\n\nTrusted record:\nTKT-7313; category Billing; priority normal; ORD-7313. Description: Finance asks for corrected receipt metadata."
+      }
+    ],
+    "groundingContext": "TKT-7313; category Billing; priority normal; ORD-7313. Description: Finance asks for corrected receipt metadata.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7313\",\"category\":\"Billing\",\"priority\":\"normal\",\"orderId\":\"ORD-7313\",\"excerpt\":\"Finance asks for corrected receipt metadata.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-ticket-5",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Invite stale ticket.\n\nTrusted record:\nTKT-7314; category Access; priority normal; ORD-7314. Description: The invite link expired; no workspace outage."
+      }
+    ],
+    "groundingContext": "TKT-7314; category Access; priority normal; ORD-7314. Description: The invite link expired; no workspace outage.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7314\",\"category\":\"Access\",\"priority\":\"normal\",\"orderId\":\"ORD-7314\",\"excerpt\":\"The invite link expired; no workspace outage.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-ticket-6",
+    "taskType": "ticket-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract JSON only. Include every key, using null when the source explicitly has no order. Copy the description verbatim into excerpt."
+      },
+      {
+        "role": "user",
+        "content": "Extract the Packing slip ticket.\n\nTrusted record:\nTKT-7315; category Shipping; priority low; ORD-7315. Description: Customer requested a duplicate packing slip."
+      }
+    ],
+    "groundingContext": "TKT-7315; category Shipping; priority low; ORD-7315. Description: Customer requested a duplicate packing slip.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7315\",\"category\":\"Shipping\",\"priority\":\"low\",\"orderId\":\"ORD-7315\",\"excerpt\":\"Customer requested a duplicate packing slip.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "category": {
+          "enum": [
+            "Billing",
+            "Shipping",
+            "Access"
+          ]
+        },
+        "priority": {
+          "enum": [
+            "low",
+            "normal",
+            "urgent"
+          ]
+        },
+        "orderId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "category",
+        "priority",
+        "orderId",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-1",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7500: Either party may give written non-renewal notice at least 30 days before renewal."
+      }
+    ],
+    "groundingContext": "TKT-7500: Either party may give written non-renewal notice at least 30 days before renewal.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7500\",\"clauseType\":\"renewal\",\"noticeDays\":30,\"quote\":\"Either party may give written non-renewal notice at least 30 days before renewal.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-2",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7501: A material breach may be cured within 15 days after service of written notice."
+      }
+    ],
+    "groundingContext": "TKT-7501: A material breach may be cured within 15 days after service of written notice.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7501\",\"clauseType\":\"termination\",\"noticeDays\":15,\"quote\":\"A material breach may be cured within 15 days after service of written notice.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-3",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7502: Receipt of written notice at least 45 days before the annual term prevents renewal."
+      }
+    ],
+    "groundingContext": "TKT-7502: Receipt of written notice at least 45 days before the annual term prevents renewal.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7502\",\"clauseType\":\"renewal\",\"noticeDays\":45,\"quote\":\"Receipt of written notice at least 45 days before the annual term prevents renewal.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-4",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7503: Either party may terminate for convenience on 60 days written notice."
+      }
+    ],
+    "groundingContext": "TKT-7503: Either party may terminate for convenience on 60 days written notice.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7503\",\"clauseType\":\"termination\",\"noticeDays\":60,\"quote\":\"Either party may terminate for convenience on 60 days written notice.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-5",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7504: The term renews unless notice is received at least 90 days before expiry."
+      }
+    ],
+    "groundingContext": "TKT-7504: The term renews unless notice is received at least 90 days before expiry.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7504\",\"clauseType\":\"renewal\",\"noticeDays\":90,\"quote\":\"The term renews unless notice is received at least 90 days before expiry.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "extract-clause-6",
+    "taskType": "contract-extraction",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Extract data, not advice. Include noticeDays even when no period is stated; use null, not zero. Copy the clause verbatim."
+      },
+      {
+        "role": "user",
+        "content": "Return the ticket ID, clause type, notice period in days, and exact quote as JSON.\n\nTrusted record:\nTKT-7505: This trial may be canceled without a contractual advance notice period."
+      }
+    ],
+    "groundingContext": "TKT-7505: This trial may be canceled without a contractual advance notice period.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-7505\",\"clauseType\":\"termination\",\"noticeDays\":null,\"quote\":\"This trial may be canceled without a contractual advance notice period.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "clauseType": {
+          "enum": [
+            "renewal",
+            "termination"
+          ]
+        },
+        "noticeDays": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "quote": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "clauseType",
+        "noticeDays",
+        "quote"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

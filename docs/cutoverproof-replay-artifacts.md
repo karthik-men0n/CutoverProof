@@ -1,0 +1,21 @@
+# Trace suites, exports, and Shadow Proxy
+
+## Replay input
+
+The three built-in suites contain 60 **synthetic reference** traces, not captured production traffic or Claude API results. `baselineLatencyMs` and `baselineCostUsd` are `null`. The Claude model is the intended comparison target; evaluate against a live capture before making performance claims. The ID, schema, tool plans, and expected outputs are deterministic. Regenerate the JSON with `node scripts/generate-cutover-datasets.mjs`.
+
+`DATASETS` exposes two SHA-256 hashes: `contentHash` over canonical suite JSON and `replayInputHash` over canonical normalized traces. `parseTraceFile` accepts native rows, OpenAI request/response pairs (including body wrappers), Langfuse generation or trace/observation envelopes, and Helicone request/response bodies. Text-only message content, including text parts and tool history, is supported for verification. Imported observations without an explicit verifiability declaration and contract are never auto-certified. Explicit native `MEASURED` metrics are preserved; bare native latency and cost values are not treated as measurements. This is not a universal vendor export parser.
+
+## Export
+
+Pass the original normalized traces, completed live per-trace replay results, and the replay timestamp to `compileArtifacts`. For built-in datasets also pass their paired hashes. The compiler re-runs deterministic verdicts and refuses simulated results. It does not relabel reference list-price estimates as measurements: latency, family mix, and costs come only from recorded evidence; missing costs are `null`. Latency uses nearest-rank percentiles of observed completed arms. The all-Claude cost is the sum of measured original Claude baseline costs, when complete.
+
+The certificate digest is an integrity checksum, not a signature or proof of provider provenance. The middleware applies structural cohort routing only to exact replay fingerprints; unsupported request shapes, changed prompts, streaming requests, and failed response checks stay pinned to the baseline. It uses conservative JSON and tool argument parity and does not execute tools. The LiteLLM YAML is a transport-only fallback config, not a verifier; connect an Anthropic Provider Key in Nexus. The regression suite runs offline alongside the middleware and includes the input and observed response for each deterministic counterexample. **Treat the ZIP as sensitive production data.** Provider secrets detected in exports are rejected, but the compiler cannot identify or redact all customer data.
+
+## Shadow Proxy
+
+Configure `FIREWORKS_API_KEY`, `CUTOVER_SHADOW_KEY`, and either `ANTHROPIC_API_KEY` or a Nexus Anthropic Provider Key. Use a separate shadow bearer credential with the OpenAI client at `/api/proxy/v1`; the server substitutes the Claude model and streams the primary upstream response without waiting for candidates. Next.js runs asynchronous mirrors after the primary response. The pinned shadow open arm uses the documented DeepSeek Ultra-fast router; existing compiled replay rules instead retain the exact model tested, even if that is a Standard serverless model.
+
+Send `x-cutover-verifiable: true` only for a deterministic task. The verifier additionally requires a JSON Schema or a tool-only baseline with declared function tools; everything else remains unverified. Mirror receipts contain model IDs, verdicts, diff codes, and structural features—not prompts, response text, raw diffs, or headers. Fetch `/api/shadow/events` for the recent ring and `/api/shadow/stream` for `shadow-receipt` SSE with optional `Last-Event-ID`. Both require the same bearer credential; use a streaming `fetch` client that can set headers. The ring and subscriber set are per process and ephemeral; use a shared store before relying on cross-instance delivery. Overloaded, oversized, interrupted, and unsupported responses are not certified.
+
+Integration references: [Fireworks serverless modes](https://docs.fireworks.ai/serverless/serverless-modes), [Next.js 15 `after`](https://nextjs.org/docs/15/app/api-reference/functions/after), [LiteLLM OpenAI-compatible providers](https://docs.litellm.ai/docs/providers/openai_compatible).

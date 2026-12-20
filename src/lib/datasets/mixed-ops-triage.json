@@ -1,0 +1,941 @@
+[
+  {
+    "id": "ops-1",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8100; service checkout; declared severity critical; affected regions 5; immediate runbook action rollback. Evidence: Commit marker changed just before the checkout error budget exhausted."
+      }
+    ],
+    "groundingContext": "TKT-8100; service checkout; declared severity critical; affected regions 5; immediate runbook action rollback. Evidence: Commit marker changed just before the checkout error budget exhausted.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8100\",\"service\":\"checkout\",\"severity\":\"critical\",\"affectedRegions\":5,\"action\":\"rollback\",\"excerpt\":\"Commit marker changed just before the checkout error budget exhausted.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 5,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-2",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8101; service search; declared severity high; affected regions 3; immediate runbook action page_owner. Evidence: Shard flaps are isolated to search replicas and started without a deploy."
+      }
+    ],
+    "groundingContext": "TKT-8101; service search; declared severity high; affected regions 3; immediate runbook action page_owner. Evidence: Shard flaps are isolated to search replicas and started without a deploy.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8101\",\"service\":\"search\",\"severity\":\"high\",\"affectedRegions\":3,\"action\":\"page_owner\",\"excerpt\":\"Shard flaps are isolated to search replicas and started without a deploy.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 3,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-3",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8102; service billing; declared severity high; affected regions 2; immediate runbook action pause_queue. Evidence: Invoice retry work is piling up while the payment provider rate limits."
+      }
+    ],
+    "groundingContext": "TKT-8102; service billing; declared severity high; affected regions 2; immediate runbook action pause_queue. Evidence: Invoice retry work is piling up while the payment provider rate limits.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8102\",\"service\":\"billing\",\"severity\":\"high\",\"affectedRegions\":2,\"action\":\"pause_queue\",\"excerpt\":\"Invoice retry work is piling up while the payment provider rate limits.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-4",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8103; service cache; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: An eviction burst recovered within the observation window."
+      }
+    ],
+    "groundingContext": "TKT-8103; service cache; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: An eviction burst recovered within the observation window.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8103\",\"service\":\"cache\",\"severity\":\"moderate\",\"affectedRegions\":1,\"action\":\"observe\",\"excerpt\":\"An eviction burst recovered within the observation window.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 1,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-5",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8104; service worker; declared severity critical; affected regions 4; immediate runbook action page_owner. Evidence: Four regions show nil heartbeat for the settlement worker."
+      }
+    ],
+    "groundingContext": "TKT-8104; service worker; declared severity critical; affected regions 4; immediate runbook action page_owner. Evidence: Four regions show nil heartbeat for the settlement worker.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8104\",\"service\":\"worker\",\"severity\":\"critical\",\"affectedRegions\":4,\"action\":\"page_owner\",\"excerpt\":\"Four regions show nil heartbeat for the settlement worker.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 4,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-6",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8105; service identity; declared severity high; affected regions 2; immediate runbook action rollback. Evidence: Both login canaries failed immediately after the configuration rollout."
+      }
+    ],
+    "groundingContext": "TKT-8105; service identity; declared severity high; affected regions 2; immediate runbook action rollback. Evidence: Both login canaries failed immediately after the configuration rollout.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8105\",\"service\":\"identity\",\"severity\":\"high\",\"affectedRegions\":2,\"action\":\"rollback\",\"excerpt\":\"Both login canaries failed immediately after the configuration rollout.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-7",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8106; service notifications; declared severity high; affected regions 3; immediate runbook action pause_queue. Evidence: Webhook retries reproduce a duplicate send during delivery backlog."
+      }
+    ],
+    "groundingContext": "TKT-8106; service notifications; declared severity high; affected regions 3; immediate runbook action pause_queue. Evidence: Webhook retries reproduce a duplicate send during delivery backlog.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8106\",\"service\":\"notifications\",\"severity\":\"high\",\"affectedRegions\":3,\"action\":\"pause_queue\",\"excerpt\":\"Webhook retries reproduce a duplicate send during delivery backlog.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 3,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-8",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8107; service analytics; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: A delayed batch was consumed and the customer dashboards caught up."
+      }
+    ],
+    "groundingContext": "TKT-8107; service analytics; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: A delayed batch was consumed and the customer dashboards caught up.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8107\",\"service\":\"analytics\",\"severity\":\"moderate\",\"affectedRegions\":1,\"action\":\"observe\",\"excerpt\":\"A delayed batch was consumed and the customer dashboards caught up.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 1,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-9",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8108; service storefront; declared severity moderate; affected regions 2; immediate runbook action page_owner. Evidence: Two read replicas remain saturated with no recent change."
+      }
+    ],
+    "groundingContext": "TKT-8108; service storefront; declared severity moderate; affected regions 2; immediate runbook action page_owner. Evidence: Two read replicas remain saturated with no recent change.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8108\",\"service\":\"storefront\",\"severity\":\"moderate\",\"affectedRegions\":2,\"action\":\"page_owner\",\"excerpt\":\"Two read replicas remain saturated with no recent change.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 2,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-10",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8109; service shipping; declared severity critical; affected regions 3; immediate runbook action pause_queue. Evidence: New label requests can double-charge while the provider returns ambiguous acknowledgements."
+      }
+    ],
+    "groundingContext": "TKT-8109; service shipping; declared severity critical; affected regions 3; immediate runbook action pause_queue. Evidence: New label requests can double-charge while the provider returns ambiguous acknowledgements.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8109\",\"service\":\"shipping\",\"severity\":\"critical\",\"affectedRegions\":3,\"action\":\"pause_queue\",\"excerpt\":\"New label requests can double-charge while the provider returns ambiguous acknowledgements.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 3,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-11",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8110; service search; declared severity high; affected regions 1; immediate runbook action rollback. Evidence: The new ranking index triggered a service degradation confined to canary."
+      }
+    ],
+    "groundingContext": "TKT-8110; service search; declared severity high; affected regions 1; immediate runbook action rollback. Evidence: The new ranking index triggered a service degradation confined to canary.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8110\",\"service\":\"search\",\"severity\":\"high\",\"affectedRegions\":1,\"action\":\"rollback\",\"excerpt\":\"The new ranking index triggered a service degradation confined to canary.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 1,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-12",
+    "taskType": "incident-triage",
+    "verifiable": true,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Normalize the incident record into JSON only. The declared severity and immediate runbook action are authoritative. Copy the evidence sentence verbatim as excerpt. Do not perform the action."
+      },
+      {
+        "role": "user",
+        "content": "Prepare the initial on-call triage record.\n\nTrusted record:\nTKT-8111; service support; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: An isolated inbox backfill finished and primary processing is healthy."
+      }
+    ],
+    "groundingContext": "TKT-8111; service support; declared severity moderate; affected regions 1; immediate runbook action observe. Evidence: An isolated inbox backfill finished and primary processing is healthy.",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "{\"ticketId\":\"TKT-8111\",\"service\":\"support\",\"severity\":\"moderate\",\"affectedRegions\":1,\"action\":\"observe\",\"excerpt\":\"An isolated inbox backfill finished and primary processing is healthy.\"}",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null,
+    "expectedSchema": {
+      "type": "object",
+      "properties": {
+        "ticketId": {
+          "type": "string",
+          "pattern": "^TKT-[0-9]+$"
+        },
+        "service": {
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "high",
+            "moderate"
+          ]
+        },
+        "affectedRegions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "enum": [
+            "rollback",
+            "page_owner",
+            "pause_queue",
+            "observe"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticketId",
+        "service",
+        "severity",
+        "affectedRegions",
+        "action",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "numericInvariants": [
+        {
+          "path": "/affectedRegions",
+          "equals": 1,
+          "integer": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "ops-creative-1",
+    "taskType": "subjective-communication",
+    "verifiable": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Provide a creative response for human review."
+      },
+      {
+        "role": "user",
+        "content": "Write an empathetic executive apology for a service disruption."
+      }
+    ],
+    "groundingContext": "",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "I am sorry we interrupted your team’s work. We owe you a clearer account of what happened and what we are changing.",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null
+  },
+  {
+    "id": "ops-creative-2",
+    "taskType": "subjective-communication",
+    "verifiable": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Provide a creative response for human review."
+      },
+      {
+        "role": "user",
+        "content": "Propose a memorable name for our reliability initiative."
+      }
+    ],
+    "groundingContext": "",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "Steady Signal",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null
+  },
+  {
+    "id": "ops-creative-3",
+    "taskType": "subjective-communication",
+    "verifiable": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Provide a creative response for human review."
+      },
+      {
+        "role": "user",
+        "content": "Write a short incident retrospective in the style of a personal essay."
+      }
+    ],
+    "groundingContext": "",
+    "baselineKind": "SYNTHETIC_REFERENCE",
+    "baselineModel": "claude-opus-5-5",
+    "baselineOutput": "We learned what our alerts could not tell us by listening to the people who had to work around the outage.",
+    "baselineLatencyMs": null,
+    "baselineCostUsd": null
+  }
+]

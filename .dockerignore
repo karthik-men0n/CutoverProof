@@ -1,0 +1,13 @@
+.git
+.github
+.next
+node_modules
+coverage
+.screenshots
+.env
+.env.*
+!.env.example
+benchmarks
+npm-debug.log*
+Dockerfile
+.dockerignore
