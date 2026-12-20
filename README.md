@@ -2,7 +2,7 @@
 
 **Built for the Fireworks Ultra-fast Buildathon — Startup Track, Open + closed weights**
 
-[![CI](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+[![CI](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml/badge.svg)](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml)
 **Live demo:** `https://cutoverproof.fly.dev` — placeholder URL; replace after the first Fly deploy
 
 **Move production LLM traffic from Claude to Fireworks open-weight models without guessing which edge cases will break.** CutoverProof replays real traces across open and closed models, proves parity with deterministic code, escalates only failing clusters to Claude, and exports a production routing policy, middleware, LiteLLM config, regression suite and SHA-256 certificate.
@@ -30,11 +30,13 @@ For live mode create `.env.local` from `.env.example` and set server-only `FIREW
 
 Final live run: `2026-12-20T03:19:26.450Z` → `2026-12-20T03:20:14.591Z` UTC, 60 synthetic reference traces per configuration through Fireworks Nexus. Raw evidence: [`benchmarks/latest-run.json`](benchmarks/latest-run.json). Full methodology and failure examples: [`BENCHMARKS.md`](BENCHMARKS.md).
 
-| Configuration | Parity `VERIFIED_SAFE` (MEASURED) | Escalated proven (MEASURED) | Blocked (MEASURED) | Unverifiable (MEASURED) | p50 / p95 latency (MEASURED) | Output tok/s (MEASURED) | Actual served Open / Claude (MEASURED) | Run cost vs 100%-Claude (ESTIMATED) |
+| Configuration | Parity `VERIFIED_SAFE` (MEASURED) | Escalated proven (MEASURED) | Blocked (MEASURED) | Unverifiable (MEASURED) | p50 / p95 latency (MEASURED) | Output throughput (MEASURED) | Actual served Open / Claude (MEASURED) | Run cost vs 100%-Claude (ESTIMATED) |
 | - | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Fireworks Ultra-Fast Open Only | 63.33% | 0.00% | 31.67% | 5.00% | 1099.3481 / 2287.6059 ms | 2242.013 | 57 / 0 | $0.00725542 vs $0.23649880 — **96.93% savings** |
-| Hybrid Open + Claude Escalation | 63.33% | 30.00% | 1.67% | 5.00% | 1388.8796 / 4064.3987 ms | 813.051 | 57 / 19 | $0.05437322 vs $0.23003880 — **76.36% savings** |
-| Nexus Auto (`model: "auto"`) | 75.00% | 0.00% | 21.67% | 3.33% | 1042.3175 / 3685.4289 ms | 989.857 | 38 / 17 | $0.05677440 vs $0.20969120 — **72.92% savings** on 55 completed traces |
+| Fireworks Ultra-Fast Open Only | 63.33% | 0.00% | 31.67% | 5.00% | 1,099 / 2,288 ms | 2,242 tok/s | 57 / 0 | $0.0073 vs $0.2365 — **96.93% savings** |
+| Hybrid Open + Claude Escalation | 63.33% | 30.00% | 1.67% | 5.00% | 1,389 / 4,064 ms | 813 tok/s | 57 / 19 | $0.0544 vs $0.2300 — **76.36% savings** |
+| Nexus Auto (`model: "auto"`) | 75.00% | 0.00% | 21.67% | 3.33% | 1,042 / 3,685 ms | 990 tok/s | 38 / 17 | $0.0568 vs $0.2097 — **72.92% savings** on 55 completed traces |
+
+*Table values are rounded for readability. Full raw precision lives in [`BENCHMARKS.md`](BENCHMARKS.md) and [`benchmarks/latest-run.json`](benchmarks/latest-run.json).*
 
 **What the run showed:** open-only was cheapest but failed 19 deterministic checks. Hybrid escalated 19 failures to Claude Opus 5.5, repaired 18 of 19, kept 1 safely blocked, and certified 56/60 traces (93.33% `VERIFIED_SAFE` or `ESCALATED_PROVEN`). Nexus Auto mixed five actual served models; 5 of 60 Auto requests hit the 30-second timeout and are preserved as `BLOCKED`, not hidden. Dollar values are list-price estimates from measured tokens, not invoices. See [`LIMITATIONS.md`](LIMITATIONS.md) for the boundaries of these claims.
 
@@ -137,7 +139,7 @@ Optional `ANTHROPIC_API_KEY` supplies `x-anthropic-api-key` on Auto and Claude c
 
 - **Docker:** multi-stage Node 22 Alpine image using Next.js `output: "standalone"`.
 - **Fly.io:** [`fly.toml`](fly.toml) keeps one Machine warm, disables short proxy idle timeouts (`idle_timeout = 600`) and relies on 15-second SSE keepalives.
-- **Secrets:** inject with `fly secrets set FIREWORKS_API_KEY=... ANTHROPIC_API_KEY=... FIREWORKS_ACCOUNT_ID=... CUTOVER_SHADOW_KEY=...`; never commit them. Optional `CUTOVER_SHADOW_CLAUDE_MODEL`.
+- **Secrets:** inject required server credentials with `fly secrets set FIREWORKS_API_KEY=... FIREWORKS_ACCOUNT_ID=... CUTOVER_SHADOW_KEY=...`; never commit them. `ANTHROPIC_API_KEY` is optional when Claude is already connected as a Nexus console Provider Key; only add it with `fly secrets set ANTHROPIC_API_KEY=...` when you want request-level Anthropic credentials. Optional `CUTOVER_SHADOW_CLAUDE_MODEL`.
 - **CI:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm ci`, typecheck, offline tests, the export-executability proof and production build on Node 22.
 
 ## Documentation
@@ -149,3 +151,4 @@ Optional `ANTHROPIC_API_KEY` supplies `x-anthropic-api-key` on Auto and Claude c
 - [`docs/cutoverproof-engine.md`](docs/cutoverproof-engine.md) — streaming inference, pricing and savings.
 - [`docs/cutoverproof-replay-artifacts.md`](docs/cutoverproof-replay-artifacts.md) — datasets, compiler and Shadow Proxy.
 - [`docs/cutoverproof-workbench.md`](docs/cutoverproof-workbench.md) — UI routes, metric labeling and deployment security notes.
+- [`LICENSE`](LICENSE) — MIT.
