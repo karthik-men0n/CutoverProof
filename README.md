@@ -7,14 +7,14 @@
 
 **Move production LLM traffic from Claude to Fireworks open-weight models without guessing which edge cases will break.** CutoverProof replays real traces across open and closed models, proves parity with deterministic code, escalates only failing clusters to Claude, and exports a production routing policy, middleware, LiteLLM config, regression suite and SHA-256 certificate.
 
-![CutoverProof live workbench showing the Nexus HUD and Matrix Wall with measured open/Claude routing and amber escalation repairs](docs/workbench.png)
+![CutoverProof light Notion-style workbench showing the off-white sidebar, command box, pastel trace suite cards, Nexus telemetry strip and streaming Matrix Wall](docs/workbench.png)
 
 ## 60-second judge quickstart
 
 1. Open the workbench. With no API key it runs in clearly stamped amber **DRY-RUN MODE**; with `FIREWORKS_API_KEY` it runs live.
-2. Click **`Tool Calling · 25`** — one click selects the suite and starts streaming verification into the matrix wall.
+2. Click **`Tool Calling · 25`** in the sidebar or pastel quick-suite cards — one click selects the suite and starts streaming verification into the matrix wall.
 3. Click any red **BLOCKED** tile or amber **ESCALATED TO CLAUDE** tile to open the side-by-side baseline/candidate receipt and exact Tier 1–3 diffs.
-4. Open **Live Claude vs Nexus Race**, keep the prefilled schema prompt and click **Race Live** to compare measured TTFT, latency, tok/s and deterministic verdicts against a live Claude baseline.
+4. Select **Live Race** in the command box, keep the prefilled schema prompt and click the blue run arrow to compare measured TTFT, latency, tok/s and deterministic verdicts against a live Claude baseline.
 5. Open **Live Shadow Proxy**, click **Fire Live Shadow Request**, and watch the Claude primary response return before asynchronous open/Auto receipts arrive over SSE.
 6. Open **Export & Proof Certificate** to inspect the certificate and generated artifacts, then download `cutoverproof-bundle.zip`.
 
@@ -95,8 +95,9 @@ Claude escalation is only `ESCALATED_PROVEN` when a separate Claude replay passe
 
 ## Product surface
 
+- **Notion-style workspace shell:** warm off-white sidebar, centered white canvas, rounded command box, pastel-capped quick-suite cards, hairline-bordered content cards and a Notion Side-Peek receipt drawer. The sidebar collapses to a slide-over drawer on mobile.
 - **Nexus HUD:** live/dry-run status, actual served Open vs Closed split, measured tok/s, measured p50/p95 speedup when a live Claude baseline exists, estimated list-price cost and a 100K → 20M requests/month projection slider labeled `ESTIMATED FROM MEASURED RUN RATES`.
-- **Replay & Verify:** one-click dataset pills, JSONL/JSON upload, Open+Claude vs Nexus Auto mode, fast/Claude model selectors, streaming matrix wall with amber repair pulses, side-by-side receipt drawer, cluster table and collapsible Live Claude vs Nexus Race.
+- **Replay & Verify:** one-click trace-suite shortcuts, JSONL/JSON upload, Open+Claude vs Nexus Auto routing controls, streaming matrix wall with amber repair pulses, side-by-side receipt drawer, cluster table and the Live Claude vs Nexus Race prompt integrated into the command box.
 - **Live Shadow Proxy:** OpenAI-compatible ingress at `/api/proxy/v1/chat/completions`; streams Claude primary first, then verifies Fireworks open and Nexus Auto mirrors asynchronously and publishes sanitized receipts over SSE.
 - **Export & Proof Certificate:** SHA-256 certificate card, syntax-highlighted artifact previews, production ZIP download and Fireworks Usage Savings card.
 

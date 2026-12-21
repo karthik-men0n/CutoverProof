@@ -62,6 +62,42 @@ export function ReceiptDrawer({ tile, onClose }: { tile: TraceTileState | null; 
         <button type="button" className={cx(styles.btn, styles.btnGhost, styles.drawerClose)} onClick={onClose} aria-label="Close receipt"><X size={16} /></button>
       </div>
       <div className={styles.drawerBody}>
+        <section aria-label="Receipt properties">
+          <div className={styles.propertyTable}>
+            <div className={styles.propertyRow}>
+              <div className={styles.propertyKey}>Status</div>
+              <div className={styles.propertyValue}>
+                {status ? <Badge tone={STATUS_TONES[status]} pulse={status === "ESCALATED_PROVEN"}>{STATUS_LABELS[status]}</Badge> : <Badge tone="zinc">QUEUED</Badge>}
+                {tile.stage2 ? <span className={styles.tileEscalated}>Stage 2 · Claude via Nexus</span> : null}
+              </div>
+            </div>
+            <div className={styles.propertyRow}>
+              <div className={styles.propertyKey}>Served model</div>
+              <div className={styles.propertyValue}>
+                {finalRun?.servedModel ? <><span className="mono">{shortModel(finalRun.servedModel)}</span><ProvenanceTag kind="MEASURED" /></> : <span className={styles.dim}>Not captured</span>}
+              </div>
+            </div>
+            <div className={styles.propertyRow}>
+              <div className={styles.propertyKey}>TTFT</div>
+              <div className={styles.propertyValue}>
+                {finalRun?.executionMode === "LIVE" ? <><span className="mono">{formatMs(readMeasured(finalRun.metrics?.ttftMs))}</span><ProvenanceTag kind="MEASURED" /></> : <span className={styles.dim}>Not captured</span>}
+              </div>
+            </div>
+            <div className={styles.propertyRow}>
+              <div className={styles.propertyKey}>Latency</div>
+              <div className={styles.propertyValue}>
+                {finalRun?.executionMode === "LIVE" ? <><span className="mono">{formatMs(readMeasured(finalRun.metrics?.totalLatencyMs ?? finalRun.metrics?.latencyMs))}</span><ProvenanceTag kind="MEASURED" /></> : <span className={styles.dim}>Not captured</span>}
+              </div>
+            </div>
+            <div className={styles.propertyRow}>
+              <div className={styles.propertyKey}>Cost</div>
+              <div className={styles.propertyValue}>
+                {actualCost !== null ? <><span className="mono">{formatUsd(actualCost)}</span><ProvenanceTag kind="ESTIMATED" /></> : <span className={styles.dim}>Not captured</span>}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section>
           <h3 className={styles.drawerSectionTitle}><MessageSquare size={12} /> Input messages {trace?.tools?.length ? <span className={styles.dim}>· {trace.tools.length} tools declared</span> : null}</h3>
           {trace?.tools?.length ? <div className={styles.codeChips} style={{ marginBottom: 8 }}>{trace.tools.map(tool => <span className={styles.codeChip} key={tool.function.name}><Wrench size={9} style={{ display: "inline", marginRight: 3 }} />{tool.function.name}</span>)}</div> : null}
@@ -176,7 +212,7 @@ export function ReceiptDrawer({ tile, onClose }: { tile: TraceTileState | null; 
 
         {trace?.groundingContext ? <section>
           <h3 className={styles.drawerSectionTitle}><FileJson size={12} /> Trusted grounding context</h3>
-          <pre className={styles.outputPre} style={{ border: "1px solid var(--border)", borderRadius: 8, background: "#0a0a0c" }}>{trace.groundingContext}</pre>
+          <pre className={styles.outputPre} style={{ border: "1px solid var(--border)", borderRadius: 8, background: "var(--surface-subtle)" }}>{trace.groundingContext}</pre>
         </section> : null}
       </div>
     </aside>

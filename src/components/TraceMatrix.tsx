@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, ArrowUpRight, Clock3, GitBranch, Layers3, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Activity, Clock3, GitBranch, Layers3, ShieldAlert, ShieldCheck } from "lucide-react";
 import type { VerdictStatus } from "@/lib/types";
 import styles from "./workbench.module.css";
 import { Badge, cx } from "./workbench-ui";
@@ -43,7 +43,7 @@ export function TraceMatrix({ tiles, selectedId, onSelect, runStatus, executionM
     {tiles.length === 0 ? <div className={styles.emptyState}>
       <span className={styles.emptyIcon}><Activity size={18} /></span>
       <div className={styles.emptyTitle}>No replay stream yet</div>
-      <div className={styles.emptyText}>Click a dataset pill above to select it and start streaming. Without <span className="mono">FIREWORKS_API_KEY</span>, the run automatically uses clearly stamped dry-run simulation.</div>
+      <div className={styles.emptyText}>Choose a trace suite from the sidebar or quick cards to start streaming. Without <span className="mono">FIREWORKS_API_KEY</span>, the run automatically uses clearly stamped dry-run simulation.</div>
     </div> : <div className={styles.matrixGrid}>
       {tiles.map(tile => {
         const status = tile.verdict?.status;
@@ -51,6 +51,9 @@ export function TraceMatrix({ tiles, selectedId, onSelect, runStatus, executionM
         const latency = readMeasured(candidate?.metrics?.totalLatencyMs ?? candidate?.metrics?.latencyMs);
         const label = status ? STATUS_LABELS[status] : "QUEUED";
         const tone = status ? STATUS_TONES[status] : "zinc";
+        const modelLabel = candidate?.servedModel ? shortModel(candidate.servedModel)
+          : executionMode === "DRY_RUN_SIMULATED" && candidate ? "dry-run · no served model"
+            : status ? "no served model" : "pending…";
         return <button type="button" key={tile.traceId} onClick={() => { if (tile.trace || candidate) onSelect(tile.traceId); }}
           className={cx(styles.tile, !status && styles.tilePending, status === "BLOCKED_PIN_BASELINE" && styles.tileBlocked,
             tile.traceId === selectedId && styles.tileActive, tile.pulse && styles.tilePulse)}
@@ -62,12 +65,9 @@ export function TraceMatrix({ tiles, selectedId, onSelect, runStatus, executionM
             <Badge tone={tone} pulse={status === "ESCALATED_PROVEN"}>{label}</Badge>
           </div>
           <div className={styles.tileTask}>{tile.trace?.taskType ?? "awaiting trace metadata"}</div>
-          <div className={styles.tileModel}>{candidate?.servedModel ? shortModel(candidate.servedModel) : executionMode === "DRY_RUN_SIMULATED" && candidate ? "dry-run · no served model" : status ? "no served model" : "pending…"}</div>
           <div className={styles.tileBottom}>
+            <span className={cx(styles.tileModel, status === "ESCALATED_PROVEN" && styles.tileModelEscalated)} title={modelLabel}>{modelLabel}</span>
             <span className={styles.tileLatency}>{formatMs(latency)}</span>
-            {status === "ESCALATED_PROVEN" ? <span className={styles.tileEscalated}><GitBranch size={10} />via Claude</span>
-              : candidate?.modelFamily === "closed_claude" ? <span className={styles.tileEscalated}><ArrowUpRight size={10} />Claude</span>
-                : <span className={styles.dim} style={{ fontSize: 9 }}>{candidate?.executionMode === "LIVE" ? "MEASURED" : candidate ? "SIMULATED" : ""}</span>}
           </div>
         </button>;
       })}

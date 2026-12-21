@@ -3,10 +3,22 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 :root {
-  --font-display: "Bricolage Grotesque Variable", "Arial Black", sans-serif;
-  --font-body: "Manrope Variable", "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono Variable", "Courier New", monospace;
-  color-scheme: dark;
+  --canvas: #ffffff;
+  --sidebar: #f7f7f5;
+  --surface-subtle: #f7f6f3;
+  --surface-hover: #efefed;
+  --hairline: #ebebea;
+  --card-border: #e9e9e7;
+  --row-divider: #f1f1ef;
+  --ink: #37352f;
+  --ink-secondary: #787774;
+  --ink-muted: #9b9a97;
+  --blue: #2383e2;
+  --blue-hover: #1b6ec2;
+  --font-display: var(--font-body);
+  --font-body: "Manrope Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
 }
 
 *,
@@ -17,13 +29,13 @@
 
 html {
   scroll-behavior: smooth;
-  background: #09090b;
+  background: var(--canvas);
 }
 
 body {
   margin: 0;
-  background: #09090b;
-  color: #fafafa;
+  background: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
@@ -48,6 +60,11 @@ button {
   color: inherit;
 }
 
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 img,
 svg {
   display: block;
@@ -59,10 +76,10 @@ svg {
   left: 10px;
   z-index: 1000;
   padding: 8px 13px;
-  border: 1px solid #34d399;
+  border: 1px solid var(--blue);
   border-radius: 6px;
-  background: #09090b;
-  color: #34d399;
+  background: #ffffff;
+  color: var(--blue);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;

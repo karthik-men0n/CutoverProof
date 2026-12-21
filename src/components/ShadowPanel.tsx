@@ -134,6 +134,10 @@ export function ShadowPanel({ health }: { health: HealthInfo | null }) {
           <p className={styles.cardSub}>The primary response streams from Claude via Nexus with zero added candidate wait. Fireworks Ultra-fast Open and Nexus Auto mirror the exact request asynchronously; receipts arrive over SSE.</p>
         </div>
         <div className={styles.headerRight}>
+          <button type="button" className={cx(styles.btn, styles.btnPrimary)} onClick={() => void fire()} disabled={firing || health?.fireworksConfigured !== true}
+            title={health?.fireworksConfigured === false ? "Configure FIREWORKS_API_KEY on the server to send the live shadow request" : undefined}>
+            {firing ? <Spinner /> : <Send size={13} />}{firing ? "Waiting for Claude primary…" : "Fire Live Shadow Request"}
+          </button>
           <span className={cx(styles.streamStatus, streamState === "online" ? styles.streamOnline : styles.streamOffline)}>
             {streamState === "online" ? <Wifi size={12} /> : <WifiOff size={12} />}
             {streamState === "online" ? "SSE STREAM ONLINE" : streamState === "connecting" ? "SSE CONNECTING" : "SSE RECONNECTING"}
@@ -153,10 +157,6 @@ export function ShadowPanel({ health }: { health: HealthInfo | null }) {
               <pre className={styles.codeContent}>{curl}</pre>
             </div>
             <div className={styles.shadowActions}>
-              <button type="button" className={cx(styles.btn, styles.btnPrimary)} onClick={() => void fire()} disabled={firing || health?.fireworksConfigured !== true}
-                title={health?.fireworksConfigured === false ? "Configure FIREWORKS_API_KEY on the server to send the live shadow request" : undefined}>
-                {firing ? <Spinner /> : <Send size={13} />}{firing ? "Waiting for Claude primary…" : "Fire Live Shadow Request"}
-              </button>
               <span className={styles.formHint}>One-click uses this page&apos;s same-origin credentials. curl uses <span className="mono">CUTOVER_SHADOW_KEY</span>.</span>
             </div>
             {health && !health.fireworksConfigured ? <div className={styles.noticeBanner} style={{ marginTop: 10 }}>
@@ -185,7 +185,7 @@ export function ShadowPanel({ health }: { health: HealthInfo | null }) {
           </div>
 
           <div>
-            <div className={styles.cardHeader} style={{ padding: "0 0 10px", borderBottom: "1px solid var(--border-soft)", minHeight: 0, marginBottom: 11 }}>
+            <div className={styles.subSectionHeader}>
               <div>
                 <h3 className={styles.cardTitle}><Radio size={14} /> Live Shadow Receipts</h3>
                 <p className={styles.cardSub}>Ring buffer keeps the latest 100 events per server process. No prompts or response bodies appear in receipts.</p>

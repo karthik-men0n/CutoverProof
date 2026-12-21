@@ -110,7 +110,12 @@ export function ExportPanel({ completed, onGoReplay }: { completed: RunCompleteI
               <h2 className={styles.cardTitle}><ShieldCheck size={16} style={{ color: "var(--emerald)" }} /> CutoverProofCertificate</h2>
               <p className={styles.cardSub}>Deterministic SHA-256 integrity checksum over the certificate payload · issued {formatTime(certificate.issuedAt)} UTC</p>
             </div>
-            <div className={styles.headerRight}><Badge tone="emerald">VERIFIER {certificate.verifierVersion}</Badge></div>
+            <div className={styles.headerRight}>
+              <Badge tone="emerald">VERIFIER {certificate.verifierVersion}</Badge>
+              <button type="button" className={cx(styles.btn, styles.btnPrimary)} onClick={() => void download()} disabled={downloading}>
+                {downloading ? <Spinner /> : <Download size={14} />}{downloading ? "Packaging…" : "Download Bundle"}
+              </button>
+            </div>
           </div>
           <div className={styles.cardBody}>
             <div className={styles.certDigestRow}>
@@ -152,9 +157,6 @@ export function ExportPanel({ completed, onGoReplay }: { completed: RunCompleteI
               </div>
             </div>
             <div className={styles.downloadRow}>
-              <button type="button" className={cx(styles.btn, styles.btnPrimary, styles.cta)} onClick={() => void download()} disabled={downloading}>
-                {downloading ? <Spinner /> : <Download size={15} />}{downloading ? "Packaging bundle…" : "Download Production Bundle (.zip)"}
-              </button>
               <span className={styles.formHint}><FileArchive size={11} style={{ display: "inline", marginRight: 4 }} />5 artifacts · deterministic ZIP · treat as sensitive production data</span>
             </div>
             {downloadError ? <div className={styles.errorBanner} style={{ marginTop: 10 }} role="alert"><AlertTriangle size={15} />{downloadError}</div> : null}
@@ -206,11 +208,11 @@ export function ExportPanel({ completed, onGoReplay }: { completed: RunCompleteI
                 <table className={cx(styles.table, styles.savingsTable)}>
                   <thead><tr><th>Model</th><th>Actual</th><th>Baseline</th><th>Savings</th><th>Cache hit</th></tr></thead>
                   <tbody>{savings.rows.map((row, index) => <tr key={`${row.model}-${index}`}>
-                    <td><span className={styles.savingsModel}>{row.model || (row.unknownModel ? "unattributed model" : "—")}</span></td>
-                    <td><span className="mono">{formatUsd(row.actualCostUsd)}</span></td>
-                    <td><span className="mono">{formatUsd(row.opusBaselineCostUsd)}</span></td>
-                    <td><span className={cx("mono", row.estimatedSavingsUsd >= 0 ? styles.savingsPositive : styles.savingsNegative)}>{formatUsd(row.estimatedSavingsUsd)}</span></td>
-                    <td><span className="mono">{row.cacheHitRateFraction === undefined ? "—" : `${(row.cacheHitRateFraction * 100).toFixed(1)}%`}</span></td>
+                    <td data-label="Model"><span className={styles.savingsModel}>{row.model || (row.unknownModel ? "unattributed model" : "—")}</span></td>
+                    <td data-label="Actual"><span className="mono">{formatUsd(row.actualCostUsd)}</span></td>
+                    <td data-label="Baseline"><span className="mono">{formatUsd(row.opusBaselineCostUsd)}</span></td>
+                    <td data-label="Savings"><span className={cx("mono", row.estimatedSavingsUsd >= 0 ? styles.savingsPositive : styles.savingsNegative)}>{formatUsd(row.estimatedSavingsUsd)}</span></td>
+                    <td data-label="Cache hit"><span className="mono">{row.cacheHitRateFraction === undefined ? "—" : `${(row.cacheHitRateFraction * 100).toFixed(1)}%`}</span></td>
                   </tr>)}</tbody>
                 </table>
               </div>
