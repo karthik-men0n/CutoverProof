@@ -1,6 +1,6 @@
 # CutoverProof Build Log
 
-**Built for the Fireworks Ultra-fast Buildathon — Startup Track, Open + closed weights**
+**Built for the Fireworks Ultra-fast Buildathon — Indie Track, Open + closed weights**
 
 This log records how the project was assembled in Codex and where Fireworks Nexus open and closed models entered the workflow. Codex was the coding agent for implementation, tests, build verification and live-run analysis. The session did not expose a per-turn model-routing receipt for Codex itself, so this log does not claim which underlying model served any particular coding turn. Fireworks Nexus Auto was exercised directly by the product and benchmark; its actual served-model receipts are recorded below.
 

@@ -1,6 +1,6 @@
 # CutoverProof
 
-**Built for the Fireworks Ultra-fast Buildathon — Startup Track, Open + closed weights**
+**Built for the Fireworks Ultra-fast Buildathon — Indie Track, Open + closed weights**
 
 [![CI](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml/badge.svg)](https://github.com/karthik-men0n/CutoverProof/actions/workflows/ci.yml)
 **Live demo:** [https://cutoverproof.fly.dev](https://cutoverproof.fly.dev)
